@@ -48,4 +48,4 @@ See the [backend contracts and provider limitations](docs/BACKEND_SETUP.md) and 
 
 The Vercel function serves Express under `/api`. The repository root is the recommended project root. A project rooted at `client` needs access to files outside that directory. Leave `VITE_API_URL` unset for same-origin requests.
 
-Use synthetic data only. Memory records, temporary uploads and fallback signing keys are instance-specific and can disappear on a cold start. For consistent accounts across instances, configure MongoDB and a private JWT_SECRET. Durable uploads require separate storage. Public demo credentials grant access to shared demo accounts.
+Use synthetic data only. Seeded accounts share IDs across instances. The demo signing key rotates on deployment. New records and temporary uploads are instance-specific and can disappear on a cold start. For consistent accounts across instances, configure MongoDB and a private JWT_SECRET. Durable uploads require separate storage. Public demo credentials grant access to shared demo accounts.

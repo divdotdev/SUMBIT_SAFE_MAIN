@@ -1,6 +1,6 @@
 {
   "installCommand": "npm ci && npm --prefix .. ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "node ../scripts/vercel-key.mjs && npm run build",
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" },

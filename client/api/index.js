@@ -1,3 +1,4 @@
+import deploymentKey from '../../server/config/demo-key.js';
 import { randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -10,7 +11,7 @@ async function initialize() {
   const config = getConfig();
   config.uploadDir = path.join(tmpdir(), 'submitsafe-uploads');
   if (config.appMode === 'MOCK' && config.jwtSecret.includes('dummy-jwt')) {
-    config.jwtSecret = randomBytes(32).toString('hex');
+    config.jwtSecret = deploymentKey || randomBytes(32).toString('hex');
   }
   const store = new Store(config);
   await store.connect();

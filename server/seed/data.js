@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import bcrypt from 'bcrypt';
 export const lenders = ['HDFC', 'SBI', 'ICICI', 'Axis', 'Kotak', 'Bank of Baroda'].map((name, index) => ({
   name: `${name} Demo Home Loan`, slug: `${name.toLowerCase().replaceAll(' ', '-')}-demo-home-loan`, loanType: 'HOME', dataMode: 'DEMO',
@@ -50,10 +51,16 @@ export const agents = ['Delhi', 'Mumbai', 'Bengaluru', 'Chennai', 'Hyderabad', '
 }));
 export async function seed(store) {
   if (store.config.appMode !== 'MOCK') throw new Error('Demo seeding is disabled in LIVE mode');
-  for (const [model, records] of [['LoanProduct', [...lenders, ...educationLenders]], ['Scheme', schemes], ['Agent', agents]]) {
-    for (const record of records) if (!await store.one(model, { slug: record.slug })) await store.create(model, record);
+  function createSeed(model, record) {
+    if (store.config.databaseMode !== 'MEMORY') return store.create(model, record);
+    // Independent serverless instances must agree on seeded identities.
+    const id = createHash('sha256').update(model + ':' + (record.email || record.slug)).digest('hex').slice(0, 24);
+    return store.create(model, { ...record, _id: id });
   }
-  if (!await store.one('User', { email: 'demo@submitsafe.in' })) await store.create('User', {
+  for (const [model, records] of [['LoanProduct', [...lenders, ...educationLenders]], ['Scheme', schemes], ['Agent', agents]]) {
+    for (const record of records) if (!await store.one(model, { slug: record.slug })) await createSeed(model, record);
+  }
+  if (!await store.one('User', { email: 'demo@submitsafe.in' })) await createSeed('User', {
     name: 'Demo User', email: 'demo@submitsafe.in', passwordHash: await bcrypt.hash('Demo@123', 12), role: 'user',
     profile: { dob: '1995-01-01', city: 'Delhi', employmentType: 'salaried', monthlyIncome: 75000 },
   });
@@ -63,6 +70,6 @@ export async function seed(store) {
     { name: 'Demo Administrator', email: 'admin@submitsafe.in', role: 'admin' },
     { name: 'Demo Lender Partner', email: 'partner@submitsafe.in', role: 'partner', partnerProductIds: homeProducts.map(p => p._id) },
     { name: 'Rahul Sharma', email: 'rahul@submitsafe.in', role: 'user', profile: { dob: '1998-06-15', city: 'Chandigarh', employmentType: 'salaried', monthlyIncome: 70000 } },
-  ]) if (!await store.one('User', { email: identity.email })) await store.create('User', { ...identity, passwordHash: await bcrypt.hash('Demo@123', 12) });
+  ]) if (!await store.one('User', { email: identity.email })) await createSeed('User', { ...identity, passwordHash: await bcrypt.hash('Demo@123', 12) });
   return { lenders: lenders.length, schemes: schemes.length, agents: agents.length, demoUser: 'demo@submitsafe.in' };
 }
