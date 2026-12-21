@@ -21,7 +21,7 @@ export function getConfig(env = process.env) {
   if (!['DISABLED', 'MOCK', 'OPENAI', 'GROQ'].includes(aiProvider)) throw new Error('AI_PROVIDER must be DISABLED, MOCK, OPENAI or GROQ');
   return {
     appMode, databaseMode, jwtSecret, mongoUri: env.MONGODB_URI,
-    port: Number(env.PORT || 5000), frontendUrl: env.FRONTEND_URL || 'http://localhost:5173',
+    port: Number(env.PORT || 5001), frontendUrl: env.FRONTEND_URL || 'http://localhost:5173',
     uploadDir: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads'),
     maxUploadBytes: maxUploadMb * 1024 * 1024, localOcrEnabled: env.LOCAL_OCR_ENABLED !== 'false',
     ai: { provider: aiProvider, apiKey: aiProvider === 'GROQ' ? env.GROQ_API_KEY : env.OPENAI_API_KEY, model: env.AI_MODEL || (aiProvider === 'GROQ' ? 'openai/gpt-oss-20b' : undefined) },

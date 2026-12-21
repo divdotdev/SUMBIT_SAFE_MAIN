@@ -6,6 +6,6 @@ export default defineConfig({
   reporter: [['list']], use: { baseURL: `http://localhost:${webPort}`, channel: 'chrome', headless: true, actionTimeout: 15000, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   webServer: [
     { command: 'node ../server/index.js', url: `http://localhost:${apiPort}/api/health`, reuseExistingServer: false, timeout: 30000, env: { APP_MODE: 'MOCK', AI_PROVIDER: 'MOCK', MOCK_DATABASE: 'MEMORY', PORT: apiPort, FRONTEND_URL: `http://localhost:${webPort}` } },
-    { command: 'npm run dev', url: `http://localhost:${webPort}`, reuseExistingServer: false, timeout: 30000, env: { FRONTEND_PORT: webPort, VITE_API_URL: `http://localhost:${apiPort}/api` } },
+    { command: 'npm run dev', url: `http://localhost:${webPort}`, reuseExistingServer: false, timeout: 30000, env: { FRONTEND_PORT: webPort, PORT: apiPort, VITE_API_URL: '/api' } },
   ],
 });

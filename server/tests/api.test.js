@@ -20,6 +20,7 @@ test('complete backend workflow and access controls', async t => {
   const health = await api.get('/api/health').expect(200); assert.equal(health.body.databaseStatus, 'mock-memory');
   assert.ok(health.headers['content-security-policy']);
   await api.get('/api/loans').set('Origin', 'https://untrusted.example').expect(403);
+  await api.post('/api/auth/register').set('Host', 'localhost:5001').set('Origin', 'http://localhost:5001').send({}).expect(400);
   await api.get('/api/user/me').expect(401);
   await api.get('/api/user/me').set('Authorization', 'Bearer invalid').expect(401);
   await api.post('/api/auth/register').send({ name: 'Test', email: 'invalid', password: '123' }).expect(400);

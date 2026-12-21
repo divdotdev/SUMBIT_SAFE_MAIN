@@ -6,7 +6,7 @@
 - [ ] Confirm `APP_MODE=MOCK`. Dummy provider credentials remain unused. Never paste or display real secrets during the demo.
 - [ ] Use existing scripts: `npm start` / `npm run dev` for backend; `npm run dev:web` for frontend; or `npm run dev:all` for both.
 - [ ] Check `http://localhost:<backend-port>/api/health`: `status=ok`, `appMode=MOCK`, `databaseStatus=mock-memory` or `connected`.
-- [ ] Default frontend 5173, backend 5000. If backend is 5001, put `VITE_API_URL=http://localhost:5001/api` in `client/.env.local` and restart Vite. Check browser Network requests target that same port. Ensure FRONTEND_URL matches the Vite origin.
+- [ ] Check http://localhost:5173/api/health through Vite and http://localhost:5001/api/health directly.
 - [ ] MEMORY persistence lasts only while the backend runs. Keep that process running through the demo. For MongoDB use existing `MOCK_DATABASE=MONGODB` + valid local `MONGODB_URI`; verify connectivity and run `npm run seed`. Do not use dummy remote domains.
 - [ ] Use a fresh Rahul session or inspect existing uploads/applications first. Do not reset another developer's database. The MEMORY seed runs on server start; seeding an already running separate MEMORY process does not modify it.
 - [ ] `demo@submitsafe.in` / `Demo@123` signs in. Separate accounts `rahul@submitsafe.in`, `admin@submitsafe.in`, `partner@submitsafe.in` use the same MOCK-only password. Existing database instances need restart/seed to add new demo identities.

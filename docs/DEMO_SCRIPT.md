@@ -4,7 +4,7 @@ Use **MOCK** mode and synthetic PDFs only. The tagline is **Know before you subm
 
 ## Setup and identities
 
-Start the backend using `npm start` (or `npm run dev`) and the frontend using `npm run dev:web`. The existing `npm run dev:all` starts both. Default URLs are `http://localhost:5173` and `http://localhost:5000/api`; if backend PORT differs, set `VITE_API_URL` in `client/.env.local` to the same backend port and restart Vite. Confirm `/api/health` reports `appMode: MOCK`. MEMORY mode resets records when the backend restarts; run the entire presentation on one server instance. MongoDB is optional and requires a valid local connection configured through the existing environment settings.
+Start the backend using `npm start` (or `npm run dev`) and the frontend using `npm run dev:web`. The existing `npm run dev:all` starts both. Default URLs are `http://localhost:5173` and `http://localhost:5001/api`. Vite reads the backend port from the root environment. Confirm `/api/health` reports `appMode: MOCK`. MEMORY mode resets records when the backend restarts; run the entire presentation on one server instance. MongoDB is optional and requires a valid local connection configured through the existing environment settings.
 
 The MOCK seed adds accounts through existing bcrypt/JWT authentication. All use the local demo password `Demo@123`:
 

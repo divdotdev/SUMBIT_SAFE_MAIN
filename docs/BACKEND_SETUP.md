@@ -7,13 +7,11 @@ Node.js, Express, Mongoose/MongoDB, JWT, bcrypt, Multer, Helmet, CORS and rate l
 Requires Node.js 22.13+ (tested on Node 26) and npm. Run commands from the repository root:
 
 ```sh
-npm install
-cp .env.example .env
-npm run seed
+npm ci
 npm run dev
 ```
 
-The API listens on `http://localhost:5000`. `npm start` runs without watch mode. `GET /api/health` reports `status`, `appMode` and `databaseStatus`.
+The API listens on `http://localhost:5001`. `npm start` runs without watch mode. `GET /api/health` reports `status`, `appMode` and `databaseStatus`.
 
 Default `APP_MODE=MOCK` and `MOCK_DATABASE=MEMORY` work with all the supplied dummy values. **No attempt is made to contact the dummy Mongo URI, SMS service or provider URLs.** Memory mode validates records with the same Mongoose schemas but loses records on restart. It automatically seeds each server process. Running the seed command separately in MEMORY mode validates/seeds only that command's ephemeral database; it does not persist data for the server.
 

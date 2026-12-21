@@ -1,26 +1,18 @@
 # SubmitSafe frontend
 
-The frontend lives in `client/` and integrates with the existing Express backend through `client/src/services/api.js`. No backend route, controller, model, provider, or database implementation was changed. Frontend work is isolated on `astra-1-frontend`, based on backend commit `bfdf3c1`.
+The frontend lives in `client/` and integrates with the existing Express backend through `client/src/services/api.js`.
 
 ## Install and run
 
-Use Node.js 22.13+ and npm. From the repository root:
+Use Node.js 22.13+ and npm from the repository root.
 
 ```sh
-npm install
-npm --prefix client install
-cp .env.example .env
-cp client/.env.example client/.env
-npm run seed
+npm ci
+npm --prefix client ci
 npm run dev:all
 ```
 
-Copy the environment examples only if you do not already have your own `.env` files. `npm run dev:all` starts the existing backend and Vite frontend together. Defaults are:
-
-- Frontend: `http://localhost:5173`
-- Backend health: `http://localhost:5000/api/health`
-- Frontend environment: `VITE_API_URL=http://localhost:5000/api`
-- Backend allowed origin: `FRONTEND_URL=http://localhost:5173`
+Open `http://localhost:5173`. Vite forwards `/api` to the backend using PORT from the root environment (default 5001). Check `http://localhost:5001/api/health`. No environment files are required.
 
 For separate terminals:
 
@@ -32,10 +24,10 @@ npm run dev
 npm run dev:web
 ```
 
-On this Mac, ports 5000 and 5173 were occupied by macOS and another app. Use the verified alternate ports without changing either app:
+For alternate ports, run
 
 ```sh
-PORT=5055 FRONTEND_PORT=5175 FRONTEND_URL=http://localhost:5175 VITE_API_URL=http://localhost:5055/api npm run dev:all
+PORT=5100 FRONTEND_PORT=5175 FRONTEND_URL=http://localhost:5175 npm run dev:all
 ```
 
 Then open `http://localhost:5175`. Environment variables must agree on the backend origin and API port. `FRONTEND_PORT` configures Vite; it is not a backend setting. Command-line environment values take precedence over the example files.
@@ -119,4 +111,4 @@ JWTs and form progress are stored in this tab's `sessionStorage`. Signing out cl
 
 ## Education demo
 
-Follow [EDUCATION_DEMO.md](EDUCATION_DEMO.md) for exact inputs, downloadable synthetic evidence, product comparison, the name-variation review scenario, disclosures and limitations. On this Mac the current ports are frontend 5173 and backend 5001; start with `PORT=5001 FRONTEND_PORT=5173 FRONTEND_URL=http://localhost:5173 VITE_API_URL=http://localhost:5001/api npm run dev:all` if neither service is already running. Default ports and environment configuration are unchanged.
+Follow [EDUCATION_DEMO.md](EDUCATION_DEMO.md) for exact inputs, downloadable synthetic evidence, product comparison, the name-variation review scenario, disclosures and limitations.

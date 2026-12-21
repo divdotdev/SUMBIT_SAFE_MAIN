@@ -1,16 +1,8 @@
 # Education Loan hackathon demo
 
-This continues the existing app on `astra-1-continue`. Nothing has been committed or pushed. The [pre-implementation audit](EDUCATION_AUDIT.md) records all 18 starting classifications and the reused files/services.
+## Start the app
 
-## Start or use the running app
-
-Current Mac setup: frontend `http://localhost:5173`, backend `http://localhost:5001/api`. Both ports were observed listening during verification. Do not start a second copy if they are already running. If restarting both:
-
-```sh
-PORT=5001 FRONTEND_PORT=5173 FRONTEND_URL=http://localhost:5173 VITE_API_URL=http://localhost:5001/api npm run dev:all
-```
-
-Port 5001 is only an environment override; the source keeps its configurable defaults. Backend mode must be MOCK / MEMORY for the offline demonstration. Browser tests use isolated ports 5055/5175.
+Follow the [quick start](../README.md#run-locally) and open `http://localhost:5173`. Backend mode must be MOCK / MEMORY for the offline demonstration. Browser tests use isolated ports 5055/5175.
 
 ## Exact click-by-click main journey
 

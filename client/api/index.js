@@ -1,0 +1,31 @@
+import { randomBytes } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { createApp } from '../../server/app.js';
+import { getConfig } from '../../server/config/index.js';
+import { Store } from '../../server/services/store.js';
+import { seed } from '../../server/seed/data.js';
+
+async function initialize() {
+  const config = getConfig();
+  config.uploadDir = path.join(tmpdir(), 'submitsafe-uploads');
+  if (config.appMode === 'MOCK' && config.jwtSecret.includes('dummy-jwt')) {
+    config.jwtSecret = randomBytes(32).toString('hex');
+  }
+  const store = new Store(config);
+  await store.connect();
+  if (config.appMode === 'MOCK') await seed(store);
+  const app = createApp({ config, store });
+  app.set('trust proxy', 1);
+  return app;
+}
+
+let ready;
+export default async function handler(req, res) {
+  ready ??= initialize().catch(error => {
+    ready = undefined;
+    throw error;
+  });
+  const app = await ready;
+  return app(req, res);
+}
