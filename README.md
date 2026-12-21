@@ -1,7 +1,7 @@
 # SubmitSafe
 
 SubmitSafe is a loan preparation demo built with React, Vite and Express. Compare home and education loan options, check synthetic documents, track applications and manage consent for sharing with a demo partner.
-
+       @
 **Use fictional data only.** Document extraction does not authenticate a source. Demo rates, matches and readiness scores are illustrative. No application goes to a real lender.
 
 ## Run locally
