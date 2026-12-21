@@ -27,5 +27,10 @@ export default async function handler(req, res) {
     throw error;
   });
   const app = await ready;
+  // Vercel adds the rewrite capture to the query. Keep strict API validation.
+  const url = new URL(req.url, 'http://localhost');
+  url.searchParams.delete('path');
+  req.url = url.pathname + url.search;
+  if (req.query) delete req.query.path;
   return app(req, res);
 }
